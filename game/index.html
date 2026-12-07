@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gull Rock — The Cat Keeps the Light</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="game">
+  <header id="hud">
+    <div id="hud-title">GULL ROCK &mdash; The Cat Keeps the Light</div>
+    <div id="hud-mission">Mission: light the lamp before the storm hits</div>
+    <div id="hud-tasks">Tasks done: <b id="task-count">0</b>/5</div>
+  </header>
+
+  <main id="scene" aria-label="The keeper's cottage on Gull Rock">
+    <svg id="painting" viewBox="0 0 1280 540" preserveAspectRatio="xMidYMid slice" role="img"
+         aria-label="Painted cottage interior: a stormy sea through the window, a brass lamp on the table, a locked sea-chest, and Marbles the ginger cat">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2c3e5e"/><stop offset="1" stop-color="#5d7a9e"/>
+        </linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#6b4225"/>
+        </linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7a5230"/><stop offset="1" stop-color="#4e3018"/>
+        </linearGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.95"/>
+          <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="fire" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffb347"/><stop offset="0.6" stop-color="#e56b1f"/>
+          <stop offset="1" stop-color="#e56b1f" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- back wall and floor -->
+      <rect x="0" y="0" width="1280" height="330" fill="url(#wall)"/>
+      <rect x="0" y="330" width="1280" height="210" fill="url(#floor)"/>
+      <g stroke="#3d2412" stroke-width="2" opacity="0.6">
+        <line x1="0" y1="360" x2="1280" y2="360"/><line x1="0" y1="395" x2="1280" y2="395"/>
+        <line x1="0" y1="430" x2="1280" y2="430"/><line x1="0" y1="470" x2="1280" y2="470"/>
+        <line x1="0" y1="505" x2="1280" y2="505"/>
+      </g>
+
+      <!-- window: storm sea, lighthouse in the distance -->
+      <g id="window">
+        <rect x="470" y="30" width="340" height="220" rx="10" fill="#1d2b45"/>
+        <rect x="482" y="42" width="316" height="196" fill="url(#sky)"/>
+        <path d="M482 190 Q 560 160 640 185 T 798 180 V238 H482 Z" fill="#22406b"/>
+        <path d="M482 205 Q 580 185 700 200 T 798 198 V238 H482 Z" fill="#2e5a8a"/>
+        <g id="far-light" opacity="0">
+          <polygon points="700,60 798,150 798,190 700,150" fill="url(#beam)"/>
+        </g>
+        <g>
+          <rect x="688" y="120" width="14" height="70" fill="#e8e0cc"/>
+          <polygon points="684,120 706,120 695,100" fill="#c0392b"/>
+          <circle id="far-lamp" cx="695" cy="112" r="5" fill="#666"/>
+        </g>
+        <g stroke="#9db8d6" stroke-width="2" opacity="0.7">
+          <line x1="520" y1="60" x2="510" y2="90"/><line x1="600" y1="50" x2="590" y2="80"/>
+          <line x1="700" y1="55" x2="690" y2="85"/><line x1="760" y1="60" x2="750" y2="90"/>
+        </g>
+        <line x1="640" y1="42" x2="640" y2="238" stroke="#1d2b45" stroke-width="8"/>
+        <line x1="482" y1="140" x2="798" y2="140" stroke="#1d2b45" stroke-width="8"/>
+        <rect x="470" y="30" width="340" height="220" rx="10" fill="none" stroke="#3d2412" stroke-width="10"/>
+      </g>
+
+      <!-- fireplace, left -->
+      <g id="fireplace">
+        <rect x="60" y="180" width="180" height="150" fill="#5a3a28"/>
+        <rect x="80" y="205" width="140" height="125" fill="#2a1608"/>
+        <ellipse cx="150" cy="300" rx="62" ry="48" fill="url(#fire)"/>
+        <path d="M120 310 Q140 260 150 285 Q160 255 180 310 Z" fill="#ff8c1a"/>
+        <rect x="48" y="168" width="204" height="18" fill="#7a5230"/>
+      </g>
+
+      <!-- shelf with oil can and fish bucket, right -->
+      <g id="shelf">
+        <rect x="980" y="150" width="240" height="14" fill="#7a5230"/>
+        <rect x="990" y="164" width="16" height="40" fill="#5a3a28"/>
+        <rect x="1190" y="164" width="16" height="40" fill="#5a3a28"/>
+        <g id="oil-can">
+          <rect x="1000" y="104" width="52" height="46" rx="6" fill="#c9a227"/>
+          <rect x="1012" y="92" width="28" height="12" rx="4" fill="#a8861d"/>
+          <path d="M1052 116 L1072 100 L1072 132 L1052 128 Z" fill="#a8861d"/>
+        </g>
+        <g id="fish-bucket">
+          <path d="M1110 108 h64 l-8 42 h-48 Z" fill="#8d99ae"/>
+          <ellipse cx="1142" cy="108" rx="32" ry="7" fill="#6c7a89"/>
+          <path d="M1128 100 q10 -14 22 0 q-11 6 -22 0" fill="#e0ac69"/>
+        </g>
+      </g>
+
+      <!-- rug -->
+      <ellipse cx="640" cy="490" rx="330" ry="26" fill="#8e2f32"/>
+      <ellipse cx="640" cy="490" rx="260" ry="18" fill="#b03a3e"/>
+
+      <!-- table with the brass lamp, centre -->
+      <g id="table">
+        <rect x="520" y="380" width="260" height="16" fill="#7a5230"/>
+        <rect x="540" y="396" width="14" height="70" fill="#5a3a28"/>
+        <rect x="746" y="396" width="14" height="70" fill="#5a3a28"/>
+        <g id="brass-lamp">
+          <ellipse cx="650" cy="376" rx="34" ry="8" fill="#a8861d"/>
+          <path d="M632 376 q0 -42 18 -42 q18 0 18 42 Z" fill="#c9a227"/>
+          <circle id="lamp-flame" cx="650" cy="302" r="0" fill="#ffd76a"/>
+          <rect x="644" y="312" width="12" height="26" rx="4" fill="#8a6d1f"/>
+        </g>
+      </g>
+
+      <!-- locked sea-chest, bottom right -->
+      <g id="sea-chest">
+        <rect x="1020" y="410" width="170" height="86" rx="8" fill="#4a6741"/>
+        <path d="M1020 432 q85 -30 170 0 v-6 q-85 -30 -170 0 Z" fill="#3c5234"/>
+        <rect x="1092" y="436" width="26" height="30" rx="4" fill="#c9a227"/>
+        <circle id="chest-lock" cx="1105" cy="451" r="6" fill="#5a3a28"/>
+        <line x1="1020" y1="452" x2="1190" y2="452" stroke="#3c5234" stroke-width="4"/>
+      </g>
+
+      <!-- Captain Beak the gull on the windowsill -->
+      <g id="gull">
+        <ellipse cx="830" cy="252" rx="26" ry="18" fill="#f2f2f2"/>
+        <circle cx="852" cy="232" r="12" fill="#f2f2f2"/>
+        <polygon points="862,230 878,234 862,238" fill="#e67e22"/>
+        <circle cx="856" cy="229" r="2.4" fill="#111"/>
+        <path d="M812 244 q-18 8 -8 20 q14 -4 14 -14" fill="#d5d5d5"/>
+      </g>
+
+      <!-- Marbles the cat, the player character -->
+      <g id="cat" transform="translate(300 452)">
+        <ellipse cx="0" cy="26" rx="42" ry="24" fill="#e07b39"/>
+        <circle cx="34" cy="-6" r="20" fill="#e07b39"/>
+        <polygon points="20,-20 26,-38 34,-20" fill="#e07b39"/>
+        <polygon points="40,-22 48,-38 50,-20" fill="#e07b39"/>
+        <path d="M-40 22 q-26 -4 -30 -26 q20 2 30 10" fill="#e07b39"/>
+        <circle cx="40" cy="-10" r="2.6" fill="#111"/>
+        <path d="M52 -2 l10 2 -10 3 Z" fill="#c0392b"/>
+        <path d="M-14 34 q10 8 28 0" stroke="#b35a1e" stroke-width="3" fill="none"/>
+      </g>
+    </svg>
+
+    <!-- clickable hotspots sit over the painting -->
+    <button class="hotspot" id="hs-lamp" data-x="650" data-y="350" style="left:47%;top:63%" aria-label="Brass lamp"></button>
+    <button class="hotspot" id="hs-chest" data-x="1105" data-y="450" style="left:83%;top:83%" aria-label="Locked sea-chest"></button>
+    <button class="hotspot" id="hs-window" data-x="640" data-y="140" style="left:46%;top:26%" aria-label="Storm window"></button>
+    <button class="hotspot" id="hs-gull" data-x="845" data-y="240" style="left:63%;top:44%" aria-label="Captain Beak the gull"></button>
+    <button class="hotspot" id="hs-oil" data-x="1030" data-y="120" style="left:78%;top:22%" aria-label="Oil can on the shelf"></button>
+    <button class="hotspot" id="hs-fish" data-x="1142" data-y="120" style="left:87%;top:22%" aria-label="Fish bucket on the shelf"></button>
+    <button class="hotspot" id="hs-fire" data-x="150" data-y="260" style="left:9%;top:48%" aria-label="Fireplace"></button>
+    <div id="cursor-label"></div>
+  </main>
+
+  <section id="dialogue" aria-live="polite">
+    <span id="speaker">Marbles</span>
+    <p id="line">Bram&rsquo;s gone. The lamp is dark. And I&rsquo;m just a cat&hellip; right?</p>
+    <span id="hint">Hint: the lamp needs oil. Something on the shelf smells of it.</span>
+  </section>
+
+  <footer id="inventory">
+    <span id="inv-label">Inventory &mdash; click an item, then click where to use it (keys 1&ndash;6):</span>
+    <div id="slots"></div>
+  </footer>
+
+  <div id="win" hidden>
+    <div id="win-card">
+      <h1>The light is lit.</h1>
+      <p>Gull Rock is safe tonight &mdash; and it was a cat who kept the light.</p>
+      <p id="win-sub">Tasks done: 5/5 &middot; Bram would be proud. Probably.</p>
+      <button id="again">Play again</button>
+    </div>
+  </div>
+</div>
+<script src="dialogue.js"></script>
+<script src="puzzles.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

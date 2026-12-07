@@ -1,0 +1,205 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: #14100c;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #f5ead6;
+  display: flex;
+  justify-content: center;
+}
+
+#game {
+  width: 1280px;
+  max-width: 100vw;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  background: #241a12;
+  overflow: hidden;
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 10px 18px;
+  background: #1c130b;
+  border-bottom: 3px solid #c9a227;
+}
+
+#hud-title {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #ffd76a;
+  white-space: nowrap;
+}
+
+#hud-mission { font-size: 15px; font-style: italic; color: #e8d9b8; flex: 1; }
+#hud-tasks { font-size: 15px; color: #fff; white-space: nowrap; }
+#hud-tasks b { color: #ffd76a; font-size: 18px; }
+
+/* ---------- scene ---------- */
+#scene { position: relative; flex: 1; min-height: 0; background: #6b4225; }
+#painting { display: block; width: 100%; height: 100%; }
+
+#cat { transition: transform 0.45s ease-in-out; }
+
+#lamp-flame { transition: r 0.3s; }
+#game.lit #lamp-flame { r: 12px; }
+#game.lit #far-light { opacity: 1; }
+#game.lit #far-lamp { fill: #ffd76a; }
+
+#oil-can, #fish-bucket path:last-of-type, #chest-lock { transition: opacity 0.3s; }
+#game.oil-taken #oil-can { opacity: 0; }
+#game.fish-taken #fish-bucket path:last-of-type { opacity: 0; }
+#game.chest-open #chest-lock { opacity: 0; }
+
+.hotspot {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  margin: -37px 0 0 -37px;
+  border: 2px dashed rgba(255, 215, 106, 0);
+  border-radius: 50%;
+  background: rgba(255, 215, 106, 0);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.hotspot:hover, .hotspot:focus-visible {
+  border-color: rgba(255, 215, 106, 0.95);
+  background: rgba(255, 215, 106, 0.14);
+  outline: none;
+}
+
+.hotspot.used { border-style: solid; border-color: rgba(120, 200, 120, 0.35); }
+
+#cursor-label {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: rgba(20, 12, 6, 0.92);
+  border: 1px solid #c9a227;
+  color: #ffd76a;
+  font-size: 13px;
+  font-style: italic;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+/* ---------- dialogue ---------- */
+#dialogue {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  background: #f5ead6;
+  color: #241a12;
+  border-top: 3px solid #c9a227;
+  min-height: 64px;
+}
+
+#speaker {
+  font-weight: bold;
+  font-size: 15px;
+  color: #8e2f32;
+  white-space: nowrap;
+}
+
+#line { font-size: 17px; font-style: italic; flex: 1; }
+#hint { font-size: 12px; color: #6b4225; max-width: 260px; text-align: right; }
+
+/* ---------- inventory ---------- */
+#inventory {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 18px 14px;
+  background: #1c130b;
+}
+
+#inv-label { font-size: 13px; color: #cbb98f; max-width: 300px; }
+
+#slots { display: flex; gap: 10px; flex: 1; }
+
+.slot {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 6px;
+  text-align: center;
+  border: 2px solid #6b543a;
+  border-radius: 8px;
+  background: #2c2013;
+  color: #f5ead6;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.slot.empty { color: #6b543a; border-style: dashed; cursor: default; }
+.slot .dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.slot.selected {
+  border-color: #ffd76a;
+  background: #4a3410;
+  box-shadow: 0 0 0 2px #ffd76a inset;
+}
+
+.slot:focus-visible {
+  outline: 2px solid #ffd76a;
+  outline-offset: 2px;
+}
+
+/* ---------- win overlay ---------- */
+#win {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 4, 0.72);
+  z-index: 10;
+}
+
+#win[hidden] { display: none; }
+
+#win-card {
+  text-align: center;
+  padding: 36px 48px;
+  background: #f5ead6;
+  color: #241a12;
+  border: 4px solid #c9a227;
+  border-radius: 12px;
+  max-width: 560px;
+}
+
+#win-card h1 { font-size: 34px; color: #8e2f32; margin-bottom: 10px; }
+#win-card p { font-size: 17px; margin-bottom: 8px; }
+#win-sub { font-style: italic; color: #6b4225; }
+
+#again {
+  margin-top: 12px;
+  padding: 10px 26px;
+  font-size: 16px;
+  font-family: inherit;
+  background: #c9a227;
+  color: #241a12;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#again:hover { background: #ffd76a; }
